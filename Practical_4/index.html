@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Content Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #2563eb;
+    }
+
+    /* --- FAQ Section --- */
+    .faq {
+      background: #fff;
+      border-radius: 8px;
+      margin: 10px auto;
+      width: 70%;
+      padding: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 5px;
+      color: #444;
+    }
+
+    .faq.active .faq-answer {
+      display: block;
+    }
+
+    /* --- Popup --- */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 10;
+      width: 300px;
+    }
+
+    .popup.active {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 5;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    button:hover {
+      background: #1e3a8a;
+    }
+
+    /* --- Image Slider --- */
+    .slider {
+      width: 70%;
+      margin: 30px auto;
+      position: relative;
+    }
+
+    .slides img {
+      width: 100%;
+      height: 300px;
+      border-radius: 10px;
+    }
+
+    .slider button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 20px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Dynamic Portal Page</h2>
+
+  <!-- Collapsible FAQ Section -->
+  <div id="faq-section">
+    <h3>FAQs</h3>
+  </div>
+
+  <!-- Popup Button -->
+  <button id="showPopup">Show Notification</button>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="popup" id="popup">
+    <h3>Notification</h3>
+    <p>This is a dynamic popup notification using JavaScript!</p>
+    <button id="closePopup">Close</button>
+  </div>
+
+  <!-- Image Slider -->
+  <div class="slider">
+    <div class="slides">
+      <img id="slide" src="https://picsum.photos/800/300?random=1" alt="Slider Image">
+    </div>
+    <button class="prev" id="prev">&#10094;</button>
+    <button class="next" id="next">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
